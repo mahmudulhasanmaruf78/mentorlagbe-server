@@ -68,7 +68,7 @@ app.use(express.json());
 
 // Custom JWT endpoint & BetterAuth handler
 app.use("/api/auth", authRoutes);
-app.all("/api/auth/*splat", (req, res) => {
+app.all("/api/auth/*", (req, res) => {
   const auth = getAuth();
   return toNodeHandler(auth)(req, res);
 });
