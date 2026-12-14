@@ -4,8 +4,10 @@ import dotenv from "dotenv";
 
 dotenv.config();
 
-// Ensure SRV DNS lookups succeed on networks where the default DNS refuses SRV queries
-dns.setServers(["8.8.8.8", "1.1.1.1"]);
+// Ensure SRV DNS lookups succeed on local networks where the default DNS refuses SRV queries
+if (!process.env.VERCEL) {
+  dns.setServers(["8.8.8.8", "1.1.1.1"]);
+}
 
 const uri = process.env.MONGODB_URI || "mongodb://localhost:27017/mentorlagbe";
 const client = new MongoClient(uri);

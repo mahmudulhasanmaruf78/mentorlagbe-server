@@ -66,6 +66,18 @@ app.get("/api/health", (_req, res) => {
   res.json({ status: "ok", service: "MentorLagbe API" });
 });
 
+app.use(
+  (
+    err: Error,
+    _req: express.Request,
+    res: express.Response,
+    _next: express.NextFunction
+  ) => {
+    console.error("Unhandled server error:", err);
+    res.status(500).json({ message: err.message || "Internal Server Error" });
+  }
+);
+
 if (!process.env.VERCEL) {
   connectDB()
     .then(() => {
