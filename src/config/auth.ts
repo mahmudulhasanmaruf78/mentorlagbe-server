@@ -12,6 +12,12 @@ function createAuth(db: Db) {
     emailAndPassword: {
       enabled: true,
     },
+    advanced: {
+      defaultCookieAttributes: {
+        sameSite: process.env.VERCEL ? "none" : "lax",
+        secure: Boolean(process.env.VERCEL),
+      },
+    },
     user: {
       additionalFields: {
         role: {
