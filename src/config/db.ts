@@ -98,7 +98,7 @@ export function getDB(): Db {
 export function getCollections() {
   const db = getDB();
   return {
-    users: db.collection<UserDoc>("users"),
+    users: db.collection<UserDoc>("user"),
     tuitions: db.collection<TuitionDoc>("tuitions"),
     applications: db.collection<ApplicationDoc>("applications"),
     payments: db.collection<PaymentDoc>("payments"),
