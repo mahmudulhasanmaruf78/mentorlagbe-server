@@ -10,7 +10,7 @@ async function seed() {
   const existingTuitions = await tuitions.countDocuments();
   if (existingTuitions > 0) {
     console.log("Tuitions already seeded. Skipping.");
-    await client.close();
+    await client?.close();
     return;
   }
 
@@ -253,7 +253,7 @@ async function seed() {
   });
 
   console.log(`Seeded ${sampleTuitions.length} tuitions and sample application.`);
-  await client.close();
+  await client?.close();
 }
 
 seed().catch((err) => {

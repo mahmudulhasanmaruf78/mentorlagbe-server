@@ -63,7 +63,11 @@ app.get("/", (_req, res) => {
 });
 
 app.get("/api/health", (_req, res) => {
-  res.json({ status: "ok", service: "MentorLagbe API" });
+  res.json({
+    status: "ok",
+    service: "MentorLagbe API",
+    hasMongoUri: Boolean(process.env.MONGODB_URI),
+  });
 });
 
 app.use(

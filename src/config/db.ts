@@ -9,9 +9,7 @@ if (!process.env.VERCEL) {
   dns.setServers(["8.8.8.8", "1.1.1.1"]);
 }
 
-const uri = process.env.MONGODB_URI || "mongodb://localhost:27017/mentorlagbe";
-const client = new MongoClient(uri);
-
+let client: MongoClient | null = null;
 let dbInstance: Db | null = null;
 
 export interface UserDoc {
@@ -77,6 +75,10 @@ export interface PaymentDoc {
 
 export async function connectDB(): Promise<Db> {
   if (dbInstance) return dbInstance;
+  const uri = process.env.MONGODB_URI || "mongodb://localhost:27017/mentorlagbe";
+  if (!client) {
+    client = new MongoClient(uri);
+  }
   await client.connect();
   dbInstance = client.db();
   console.log("Connected to MongoDB:", dbInstance.databaseName);
