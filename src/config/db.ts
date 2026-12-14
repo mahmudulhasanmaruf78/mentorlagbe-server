@@ -75,7 +75,10 @@ export interface PaymentDoc {
 
 export async function connectDB(): Promise<Db> {
   if (dbInstance) return dbInstance;
-  const uri = process.env.MONGODB_URI || "mongodb://localhost:27017/mentorlagbe";
+  const uri = process.env.MONGODB_URI || (process.env.VERCEL ? "" : "mongodb://localhost:27017/mentorlagbe");
+  if (!uri) {
+    throw new Error("MONGODB_URI is not set in Vercel environment variables");
+  }
   if (!client) {
     client = new MongoClient(uri);
   }

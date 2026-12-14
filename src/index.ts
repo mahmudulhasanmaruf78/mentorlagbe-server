@@ -26,6 +26,27 @@ app.use(
   })
 );
 
+app.get("/", (_req, res) => {
+  res.json({ status: "ok", service: "MentorLagbe API" });
+});
+
+app.get("/api/health", (_req, res) => {
+  res.json({
+    status: "ok",
+    service: "MentorLagbe API",
+    hasMongoUri: Boolean(process.env.MONGODB_URI),
+    mongoUriLength: process.env.MONGODB_URI?.length || 0,
+    envKeys: Object.keys(process.env).filter(
+      (k) =>
+        k.includes("MONGO") ||
+        k.includes("STRIPE") ||
+        k.includes("BETTER") ||
+        k.includes("JWT") ||
+        k.includes("CLIENT")
+    ),
+  });
+});
+
 // Ensure MongoDB is connected on every request (serverless-safe)
 app.use(async (_req, _res, next) => {
   try {
@@ -57,18 +78,6 @@ app.use("/api/tuitions", tuitionRoutes);
 app.use("/api/applications", applicationRoutes);
 app.use("/api/users", userRoutes);
 app.use("/api/payments", paymentRoutes);
-
-app.get("/", (_req, res) => {
-  res.json({ status: "ok", service: "MentorLagbe API" });
-});
-
-app.get("/api/health", (_req, res) => {
-  res.json({
-    status: "ok",
-    service: "MentorLagbe API",
-    hasMongoUri: Boolean(process.env.MONGODB_URI),
-  });
-});
 
 app.use(
   (
