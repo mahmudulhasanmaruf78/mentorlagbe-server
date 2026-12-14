@@ -20,11 +20,21 @@ const CLIENT_URL = process.env.CLIENT_URL || "http://localhost:3000";
 
 app.use(
   cors({
-    origin: CLIENT_URL,
+    origin: [CLIENT_URL, "http://localhost:3000"],
     credentials: true,
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
   })
 );
+
+// Ensure MongoDB is connected on every request (serverless-safe)
+app.use(async (_req, _res, next) => {
+  try {
+    await connectDB();
+    next();
+  } catch (err) {
+    next(err);
+  }
+});
 
 // Stripe webhook MUST receive raw body before express.json()
 app.post(
@@ -48,20 +58,25 @@ app.use("/api/applications", applicationRoutes);
 app.use("/api/users", userRoutes);
 app.use("/api/payments", paymentRoutes);
 
+app.get("/", (_req, res) => {
+  res.json({ status: "ok", service: "MentorLagbe API" });
+});
+
 app.get("/api/health", (_req, res) => {
   res.json({ status: "ok", service: "MentorLagbe API" });
 });
 
-async function start() {
-  try {
-    await connectDB();
-    app.listen(PORT, () => {
-      console.log(`MentorLagbe server running on http://localhost:${PORT}`);
+if (!process.env.VERCEL) {
+  connectDB()
+    .then(() => {
+      app.listen(PORT, () => {
+        console.log(`MentorLagbe server running on http://localhost:${PORT}`);
+      });
+    })
+    .catch((error) => {
+      console.error("Failed to start server:", error);
+      process.exit(1);
     });
-  } catch (error) {
-    console.error("Failed to start server:", error);
-    process.exit(1);
-  }
 }
 
-start();
+export default app;
