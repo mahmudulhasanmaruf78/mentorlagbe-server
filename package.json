@@ -1,6 +1,7 @@
 {
   "name": "mentorlagbe-server",
   "version": "1.0.0",
+  "type": "module",
   "description": "MentorLagbe Smart Tuition & Mentorship Platform - Express Backend",
   "main": "dist/index.js",
   "scripts": {
